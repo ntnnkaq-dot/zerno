@@ -1,0 +1,459 @@
+/* =========================================================
+   style.css — оформлення сайту «Зерно» (ЛР4–ЛР5)
+   Усі кольори, гарнітури та відступи беруться зі змінних
+   ========================================================= */
+
+/* ---------- 1. Початкові налаштування ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ---------- 2. Шапка ---------- */
+.site-header {
+    background: var(--color-surface);
+    border-bottom: var(--border-width) solid var(--color-border);
+    padding: calc(var(--step) * 2) 0;   /* 16px зверху і знизу, бічні поля дає .container */
+}
+
+.logo {
+    font-family: var(--font-title);
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-bold);
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.main-nav-list {
+    list-style: none;
+}
+
+.main-nav-link {
+    display: inline-block;
+    padding: var(--step) 0;
+    color: var(--color-text);
+    font-weight: var(--fw-semibold);
+    text-decoration: none;
+    border-bottom: var(--border-width) solid transparent;
+    transition: color var(--duration) var(--ease),
+                border-color var(--duration) var(--ease);
+}
+
+.main-nav-link:hover,
+.main-nav-link:focus-visible {
+    color: var(--color-accent);
+    border-bottom-color: var(--color-accent);
+}
+
+.main-nav-link:focus-visible {
+    outline: var(--focus-width) solid var(--color-accent);
+    outline-offset: var(--focus-width);
+}
+
+/* ---------- 3. Банер ---------- */
+.hero {
+    padding: calc(var(--step) * 6) 0;  /* 48px; на моніторі більше, див. розділ 9 */
+}
+
+.hero-eyebrow {
+    margin-bottom: calc(var(--step) * 2);
+    color: var(--color-accent);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-semibold);
+    letter-spacing: var(--tracking);
+    text-transform: uppercase;
+}
+
+.hero-title {
+    margin-bottom: calc(var(--step) * 3);
+    font-family: var(--font-title);
+    font-size: var(--fs-h2);           /* телефон: 36px, від 768px — 48px */
+    line-height: var(--lh-title);
+}
+
+.hero-text {
+    max-width: var(--text-width);
+    margin-bottom: calc(var(--step) * 4);
+    color: var(--color-muted);
+    font-size: var(--fs-lead);
+}
+
+.hero-photo {
+    display: block;
+    border-radius: var(--radius);
+}
+
+/* ---------- 4. Кнопка ---------- */
+.button {
+    display: inline-block;
+    padding: calc(var(--step) * 1.5) calc(var(--step) * 4);  /* 12px 32px */
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    font-weight: var(--fw-semibold);
+    text-decoration: none;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    /* перехід описано у звичайному стані, щоб він працював в обидва боки */
+    transition: background-color var(--duration) var(--ease),
+                transform var(--duration) var(--ease),
+                box-shadow var(--duration) var(--ease);
+}
+
+.button:hover,
+.button:focus-visible {
+    background: var(--color-accent-dark);
+    transform: translateY(var(--lift));
+    box-shadow: var(--shadow-hover);
+}
+
+.button:focus-visible {
+    outline: var(--focus-width) solid var(--color-text);
+    outline-offset: var(--focus-width);
+}
+
+.button:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* ---------- 5. Поява блоків банера ---------- */
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(var(--appear-shift));
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-eyebrow,
+.hero-title,
+.hero-text,
+.hero-button,
+.hero-photo {
+    animation: appear var(--appear-duration) var(--ease) both;
+}
+
+/* блоки з'являються по черзі */
+.hero-title  { animation-delay: var(--appear-delay); }
+.hero-text   { animation-delay: calc(var(--appear-delay) * 2); }
+.hero-button { animation-delay: calc(var(--appear-delay) * 3); }
+.hero-photo  { animation-delay: calc(var(--appear-delay) * 4); }
+
+/* =========================================================
+   ЛР5. РОЗКЛАДКА: Flexbox, Grid, адаптивність (mobile first)
+   Базові правила — для телефона (від 320 px),
+   медіазапити додають зміни для 768 px і 1200 px
+   ========================================================= */
+
+/* ---------- 7. Контейнер ---------- */
+.container {
+    max-width: var(--container);       /* 1200px зі специфікації */
+    margin: 0 auto;                    /* центрування */
+    padding: 0 calc(var(--step) * 2);  /* поля 16px на телефоні */
+}
+
+/* ---------- 8. Шапка на Flexbox ---------- */
+.header-inner {
+    display: flex;
+    flex-wrap: wrap;                   /* на вузькому екрані меню переноситься */
+    justify-content: space-between;    /* логотип ліворуч, меню праворуч */
+    align-items: center;               /* по центру за висотою */
+    row-gap: var(--step);
+}
+
+.main-nav {
+    width: 100%;                       /* телефон: меню окремим рядком під логотипом */
+}
+
+.main-nav-list {
+    display: flex;
+    gap: calc(var(--step) * 3);        /* 24px між пунктами */
+}
+
+/* ---------- 9. Банер: колонка → два стовпці ---------- */
+.hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: calc(var(--step) * 4);
+    align-items: center;
+}
+
+/* ---------- 10. Заголовки розділів ---------- */
+.catalog,
+.delivery,
+.order {
+    padding: calc(var(--step) * 6) 0;
+}
+
+.section-title {
+    margin-bottom: calc(var(--step) * 2);
+    font-family: var(--font-title);
+    font-size: var(--fs-h3);
+    line-height: var(--lh-title);
+}
+
+.section-lead {
+    max-width: var(--text-width);
+    margin-bottom: calc(var(--step) * 4);
+    color: var(--color-muted);
+}
+
+/* ---------- 11. Каталог на Grid ---------- */
+.card-list {
+    display: grid;
+    grid-template-columns: 1fr;        /* телефон: одна колонка */
+    gap: calc(var(--step) * 3);        /* 24px — жолоб сітки */
+}
+
+/* картка всередині — Flexbox-колонка */
+.card {
+    display: flex;
+    flex-direction: column;
+    padding: calc(var(--step) * 2);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius);
+    transition: transform var(--duration) var(--ease),
+                box-shadow var(--duration) var(--ease);
+}
+
+.card:hover {
+    transform: translateY(var(--lift));
+    box-shadow: var(--shadow-hover);
+}
+
+.card-photo {
+    margin-bottom: calc(var(--step) * 2);
+    border-radius: var(--radius);
+}
+
+.card-title {
+    margin-bottom: var(--step);
+    font-family: var(--font-title);
+    font-size: var(--fs-lead);
+    line-height: var(--lh-title);
+}
+
+.card-text {
+    margin-bottom: calc(var(--step) * 2);
+    color: var(--color-muted);
+}
+
+.card-weight {
+    color: var(--color-muted);
+    font-size: var(--fs-small);
+}
+
+.price {
+    margin-bottom: calc(var(--step) * 2);
+    color: var(--color-accent);
+    font-size: var(--fs-lead);
+    font-weight: var(--fw-bold);
+}
+
+.card-button {
+    margin-top: auto;                  /* кнопки на одному рівні в усіх картках */
+}
+
+/* ---------- 12. Таблиця доставки ---------- */
+.table-wrap {
+    overflow-x: auto;                  /* таблиця не дає горизонтальної прокрутки сторінки */
+}
+
+.delivery-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--color-surface);
+}
+
+.delivery-table caption {
+    margin-bottom: var(--step);
+    color: var(--color-muted);
+    text-align: left;
+}
+
+.delivery-table th,
+.delivery-table td {
+    padding: var(--step) calc(var(--step) * 2);
+    border-bottom: var(--border-width) solid var(--color-border);
+    text-align: left;
+}
+
+.delivery-table th {
+    background: var(--color-bg-alt);
+}
+
+.delivery-note {
+    margin-top: calc(var(--step) * 2);
+}
+
+.delivery-note a {
+    color: var(--color-accent);
+}
+
+/* ---------- 13. Форма ---------- */
+.order-steps {
+    margin: 0 0 calc(var(--step) * 3) calc(var(--step) * 3);
+}
+
+.order-form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: calc(var(--step) * 2);
+    max-width: var(--container);
+}
+
+.form-row {
+    display: flex;
+    flex-direction: column;            /* підпис над полем */
+    gap: calc(var(--step) / 2);
+}
+
+.form-row label {
+    font-weight: var(--fw-semibold);
+}
+
+.order-form input,
+.order-form select,
+.order-form textarea {
+    padding: var(--step) calc(var(--step) * 1.5);
+    font: inherit;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+.order-form input:focus,
+.order-form select:focus,
+.order-form textarea:focus {
+    outline: var(--focus-width) solid var(--color-accent);
+    outline-offset: 0;
+}
+
+.form-button {
+    justify-self: start;
+}
+
+/* ---------- 14. Підвал: три колонки ---------- */
+.site-footer {
+    padding: calc(var(--step) * 5) 0;
+    background: var(--color-bg-alt);
+}
+
+.footer-inner {
+    display: grid;
+    grid-template-columns: 1fr;        /* телефон: колонки одна під одною */
+    gap: calc(var(--step) * 3);
+}
+
+.footer-title {
+    margin-bottom: var(--step);
+    font-family: var(--font-title);
+    font-size: var(--fs-body);
+}
+
+.footer-address {
+    font-style: normal;
+}
+
+.footer-social {
+    list-style: none;
+}
+
+.site-footer a {
+    color: var(--color-text);
+}
+
+.footer-logo {
+    display: inline-block;
+    margin-bottom: var(--step);
+}
+
+/* ---------- 15. Планшет: від 768 px ---------- */
+@media (min-width: 768px) {
+    .container {
+        padding: 0 calc(var(--step) * 3);   /* поля 24px */
+    }
+
+    .main-nav {
+        width: auto;                        /* меню повертається праворуч у рядок */
+    }
+
+    .hero-title {
+        font-size: var(--fs-h1);
+    }
+
+    .card-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .order-form {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .order-form .form-row:last-of-type {
+        grid-column: 1 / -1;                /* коментар на всю ширину */
+    }
+
+    .footer-inner {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ---------- 16. Монітор: від 1200 px ---------- */
+@media (min-width: 1200px) {
+    .hero {
+        grid-template-columns: repeat(2, 1fr);  /* текст 6 колонок, фото 6 колонок */
+        padding: calc(var(--step) * 10) 0;
+    }
+
+    .card-list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ---------- 17. Повага до налаштувань користувача ---------- */
+@media (prefers-reduced-motion: reduce) {
+    /* без появи: блоки одразу видимі, бо opacity лишається 1 */
+    .hero-eyebrow,
+    .hero-title,
+    .hero-text,
+    .hero-button,
+    .hero-photo {
+        animation: none;
+    }
+
+    /* стани змінюються миттєво і без підйому */
+    .button,
+    .main-nav-link,
+    .card {
+        transition: none;
+    }
+
+    .button:hover,
+    .button:focus-visible,
+    .card:hover {
+        transform: none;
+    }
+}

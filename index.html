@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<!-- Лабораторна робота №5. Виконала: Антоненко А.В., група ПІ-252. -->
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Свіжообсмажена кава. Обсмажувальня «Зерно»</title>
+    <meta name="description" content="Кава свіжого обсмаження з доставкою по Україні за 1–2 дні. Моносорти та суміші, помел під ваш спосіб заварювання.">
+    <!-- шрифти проєкту з Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+    <!-- спочатку змінні, потім стилі -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- іконка сайту -->
+    <link rel="icon" href="zerno.ico" sizes="any">
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Свіжообсмажена кава. Обсмажувальня «Зерно»">
+    <meta property="og:description" content="Кава свіжого обсмаження з доставкою по Україні за 1–2 дні. Моносорти та суміші, помел під ваш спосіб заварювання.">
+    <meta property="og:url" content="https://ВАШ_GITHUB_USER.github.io/zerno/">
+    <meta property="og:image" content="https://ВАШ_GITHUB_USER.github.io/zerno/images/hero.jpg">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="index.html">Зерно</a>
+            <nav class="main-nav">
+                <ul class="main-nav-list">
+                    <li class="main-nav-item"><a class="main-nav-link" href="#catalog">Каталог</a></li>
+                    <li class="main-nav-item"><a class="main-nav-link" href="#delivery">Доставка</a></li>
+                    <li class="main-nav-item"><a class="main-nav-link" href="#contacts">Контакти</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-main container">
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <p class="hero-eyebrow">Обсмажувальня кави</p>
+                <h1 class="hero-title">Кава, обсмажена цього тижня</h1>
+                <p class="hero-text">Обсмажуємо щопонеділка невеликими партіями та доставляємо по Україні за 1–2 дні. Мелемо під турку, еспресо чи фільтр.</p>
+                <a class="button hero-button" href="#catalog">Обрати каву</a>
+            </div>
+            <img class="hero-photo" src="images/hero.jpg" alt="Крафтова пачка кави «Зерно» із сумішшю для еспресо серед розсипаних кавових зерен" width="800" height="600">
+        </section>
+
+        <!-- Розділ 1. Каталог -->
+        <section class="catalog" id="catalog">
+            <h2 class="section-title">Каталог</h2>
+            <p class="section-lead">Кожна пачка має дату обсмаження на етикетці. Ми продаємо каву <strong>не пізніше ніж за 3 тижні</strong> після обсмаження, коли смак розкривається найкраще.</p>
+
+            <div class="card-list">
+                <article class="card">
+                    <img class="card-photo" src="images/ethiopia.jpg" alt="Пачка кави Ефіопія Іргачеффе з жовтою етикеткою, 250 г" width="400" height="300">
+                    <h3 class="card-title">Ефіопія Іргачеффе</h3>
+                    <p class="card-text">Моносорт світлого обсмаження з нотами <em>бергамоту, жасмину та лимона</em>. Найкраще розкривається у фільтрі та пуровері.</p>
+                    <p class="card-weight">250 г</p>
+                    <p class="price">420 грн</p>
+                    <button class="button card-button" type="button">У кошик</button>
+                </article>
+
+                <article class="card">
+                    <img class="card-photo" src="images/colombia.jpg" alt="Пачка кави Колумбія Супремо з теракотовою етикеткою, 250 г" width="400" height="300">
+                    <h3 class="card-title">Колумбія Супремо</h3>
+                    <p class="card-text">Збалансований моносорт середнього обсмаження: карамель, горіх і какао. Підходить для турки, гейзерної кавоварки та еспресо.</p>
+                    <p class="card-weight">250 г</p>
+                    <p class="price">380 грн</p>
+                    <button class="button card-button" type="button">У кошик</button>
+                </article>
+
+                <article class="card">
+                    <img class="card-photo" src="images/blend-morning.jpg" alt="Пачка суміші «Ранкова» із зеленою етикеткою, 1 кг" width="400" height="300">
+                    <h3 class="card-title">Суміш «Ранкова»</h3>
+                    <p class="card-text">Бразилія та Індія для щільного еспресо з шоколадною гірчинкою. Добре поводиться з молоком у капучино та флет-вайті.</p>
+                    <p class="card-weight">1 кг</p>
+                    <p class="price">1150 грн</p>
+                    <button class="button card-button" type="button">У кошик</button>
+                </article>
+            </div>
+        </section>
+
+        <!-- Розділ 2. Доставка та оплата -->
+        <section class="delivery" id="delivery">
+            <h2 class="section-title">Доставка та оплата</h2>
+            <div class="table-wrap">
+                <table class="delivery-table">
+                    <caption>Способи отримання замовлення, терміни та вартість</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Спосіб</th>
+                            <th scope="col">Термін</th>
+                            <th scope="col">Вартість</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Відділення Нової пошти</td>
+                            <td>1–2 дні</td>
+                            <td>за тарифом перевізника, від 80 грн</td>
+                        </tr>
+                        <tr>
+                            <td>Поштомат Нової пошти</td>
+                            <td>1–2 дні</td>
+                            <td>за тарифом перевізника, від 70 грн</td>
+                        </tr>
+                        <tr>
+                            <td>Кур’єр по Києву</td>
+                            <td>у день замовлення до 18:00</td>
+                            <td>120 грн</td>
+                        </tr>
+                        <tr>
+                            <td>Самовивіз з обсмажувальні</td>
+                            <td>наступного дня після обсмаження</td>
+                            <td>безкоштовно</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="delivery-note">Замовлення від <strong>1000 грн</strong> доставляємо безкоштовно. Оплата карткою на сайті або при отриманні. Відстежити посилку можна на <a href="https://novaposhta.ua" target="_blank" rel="noopener">сайті Нової пошти</a>.</p>
+        </section>
+
+        <!-- Розділ 3. Форма замовлення -->
+        <section class="order" id="order">
+            <h2 class="section-title">Оформлення замовлення</h2>
+            <ol class="order-steps">
+                <li>Залиште імʼя та телефон.</li>
+                <li>Оберіть спосіб отримання і помел.</li>
+                <li>Ми зателефонуємо протягом години, щоб підтвердити замовлення.</li>
+            </ol>
+
+            <form class="order-form" action="#" method="post">
+                <p class="form-row">
+                    <label for="name">Ваше імʼя</label>
+                    <input type="text" id="name" name="name" autocomplete="name" required>
+                </p>
+                <p class="form-row">
+                    <label for="phone">Телефон</label>
+                    <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+380 67 123 45 67" required>
+                </p>
+                <p class="form-row">
+                    <label for="delivery-type">Спосіб отримання</label>
+                    <select id="delivery-type" name="delivery">
+                        <option value="branch">Відділення Нової пошти</option>
+                        <option value="locker">Поштомат Нової пошти</option>
+                        <option value="courier">Кур’єр по Києву</option>
+                        <option value="pickup">Самовивіз</option>
+                    </select>
+                </p>
+                <p class="form-row">
+                    <label for="grind">Помел</label>
+                    <select id="grind" name="grind">
+                        <option value="beans">У зернах</option>
+                        <option value="espresso">Під еспресо</option>
+                        <option value="turka">Під турку</option>
+                        <option value="filter">Під фільтр</option>
+                    </select>
+                </p>
+                <p class="form-row">
+                    <label for="comment">Коментар до замовлення</label>
+                    <textarea id="comment" name="comment" rows="4"></textarea>
+                </p>
+                <button class="button form-button" type="submit">Надіслати замовлення</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="contacts">
+        <div class="container footer-inner">
+            <div class="footer-col">
+                <a class="logo footer-logo" href="index.html">Зерно</a>
+                <p class="footer-copy">© 2026 «Зерно». Обсмажувальня кави</p>
+            </div>
+            <div class="footer-col">
+                <h2 class="footer-title">Контакти</h2>
+                <address class="footer-address">
+                    Київ, вул. Січових Стрільців, 21<br>
+                    <a href="tel:+380671234567">+380 67 123 45 67</a><br>
+                    <a href="mailto:hello@zerno.coffee">hello@zerno.coffee</a>
+                </address>
+            </div>
+            <div class="footer-col">
+                <h2 class="footer-title">Ми в соцмережах</h2>
+                <ul class="footer-social">
+                    <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+                    <li><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></li>
+                    <li><a href="https://t.me/" target="_blank" rel="noopener">Telegram</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

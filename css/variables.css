@@ -1,0 +1,58 @@
+/* =========================================================
+   variables.css — змінні проєкту «Зерно»
+   Значення взято з дизайн-специфікації (ЛР1, таблиця 2)
+   ========================================================= */
+:root {
+    /* Палітра 60/30/10 */
+    --color-bg: #FAF5EE;          /* основне тло, ≈ 60 % */
+    --color-bg-alt: #EDE3D6;      /* додаткове тло, ≈ 30 % */
+    --color-surface: #FFFFFF;     /* тло шапки та карток */
+    --color-text: #2E211B;        /* основний текст */
+    --color-muted: #76665C;       /* другорядний текст */
+    --color-accent: #B4472C;      /* акцент, ≈ 10 % */
+    --color-accent-dark: #963A23; /* акцент під час наведення */
+    --color-on-accent: #FFFFFF;   /* текст на акцентному тлі */
+    --color-border: #E2D6C6;      /* тонкі межі */
+    --color-success: #2E7D32;     /* службовий: успіх */
+    --color-error: #C62828;       /* службовий: помилка */
+    --color-shadow: rgba(46, 33, 27, 0.18);
+
+    /* Гарнітури */
+    --font-title: 'Bitter', Georgia, serif;
+    --font-body: 'Source Sans 3', Arial, sans-serif;
+
+    /* Шкала кеглів: 48 / 36 / 28 / 20 / 16 / 13 px */
+    --fs-h1: 3rem;
+    --fs-h2: 2.25rem;
+    --fs-h3: 1.75rem;
+    --fs-lead: 1.25rem;
+    --fs-body: 1rem;
+    --fs-small: 0.8125rem;
+    --fw-regular: 400;
+    --fw-semibold: 600;
+    --fw-bold: 700;
+
+    /* Міжрядковий інтервал */
+    --lh-body: 1.6;
+    --lh-title: 1.2;
+
+    /* Відступи: крок 8 px */
+    --step: 8px;
+
+    /* Розміри */
+    --container: 1200px;          /* ширина контейнера */
+    --text-width: 34rem;          /* обмеження ширини абзацу */
+    --border-width: 1px;
+    --focus-width: 3px;
+    --radius: 8px;
+    --tracking: 0.15em;           /* розрядка надзаголовка */
+
+    /* Рух */
+    --duration: 0.25s;            /* переходи станів */
+    --ease: ease;
+    --lift: -3px;                 /* підйом кнопки при наведенні */
+    --appear-duration: 0.6s;      /* поява блоків банера */
+    --appear-shift: 16px;
+    --appear-delay: 0.15s;        /* затримка між блоками */
+    --shadow-hover: 0 6px 16px var(--color-shadow);
+}
