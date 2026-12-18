@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ntnnkaq-dot.github.io/zerno/sitemap.xml
